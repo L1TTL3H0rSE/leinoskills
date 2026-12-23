@@ -8,6 +8,7 @@ const { values, positionals } = parseArgs({
   options: {
     rev: { type: 'string', default: 'HEAD' },
     entry: { type: 'string', multiple: true },
+    retire: { type: 'string', multiple: true },
     details: { type: 'boolean' },
     history: { type: 'boolean' },
   },
@@ -95,6 +96,7 @@ for (const name of files) {
 }
 
 const edges = [];
+const directoryLinks = [];
 const missing = [];
 const uses = [];
 const outgoing = new Map();
@@ -108,7 +110,8 @@ for (const [from, text] of sources()) {
       localLinks++;
       const { to } = edge;
       if (!files.has(to)) {
-        if (!directories.has(to)) missing.push(edge);
+        if (directories.has(to)) directoryLinks.push(edge);
+        else missing.push(edge);
         continue;
       }
       if (artifact.test(to)) {
@@ -131,6 +134,7 @@ for (const [from, text] of sources()) {
 const snapshots = new Set(companions.keys());
 for (const edge of htmlLinks) {
   const { from, to } = edge;
+  if (directories.has(to)) directoryLinks.push(edge);
   if (!markdown.test(to) && !(from !== to && snapshots.has(from) && artifact.test(to))) continue;
   if (files.has(to)) {
     if (artifact.test(to)) {
@@ -169,6 +173,38 @@ const leads = uses.filter((use) => {
   if (use.kind === 'pattern' || use.kind === 'unresolved') return true;
   return (use.candidates ?? [use.to]).some(isDocument);
 });
+
+// Evaluate the proposed set together. A cluster of retired reports can link heavily to itself.
+function retirement(paths) {
+  const selected = new Set();
+  for (const raw of paths) {
+    const name = path.normalize(raw.replaceAll('\\', '/')).replace(/\/$/, '');
+    const matches = [...files].filter((file) => isDocument(file) &&
+      (file === name || file.startsWith(name + '/')));
+    if (!matches.length) throw new Error('No matching documents: ' + raw);
+    for (const file of matches) selected.add(file);
+  }
+  // An ordinary HTML page can also link to a report outside its own directory.
+  const targets = edges.filter(({ from, to }) => !/\.html?$/i.test(from) && selected.has(to));
+  for (const edge of htmlLinks) if (selected.has(edge.to)) targets.push(edge);
+  const incoming = targets.filter(({ from }) => !selected.has(from));
+  const removedDirs = new Set(directories);
+  removedDirs.delete('.');
+  for (const file of files) {
+    if (selected.has(file)) continue;
+    for (let dir = path.dirname(file); removedDirs.has(dir); dir = path.dirname(dir)) removedDirs.delete(dir);
+  }
+  return {
+    files: [...selected],
+    entries: entries.filter((file) => selected.has(file)),
+    internalLinks: targets.length - incoming.length,
+    incoming,
+    directoryLinks: directoryLinks.filter(({ from, to }) => !selected.has(from) && removedDirs.has(to)),
+    consumers: leads.filter((use) => !selected.has(use.from) &&
+      (use.candidates ?? [use.to]).some((file) => selected.has(file))),
+  };
+}
+
 console.log(JSON.stringify({
   revision, entries, markdownFiles: docs.length, localLinks,
   unreachable: entries.length ? docs.filter((name) => !visited.has(name)) : null,
@@ -176,5 +212,6 @@ console.log(JSON.stringify({
   consumerLeads: leads.length,
   skippedCount: skipped.length,
   skippedDocuments: skipped.filter((file) => markdown.test(file) || companions.has(file)),
+  ...(values.retire && { retirement: retirement(values.retire) }),
   ...(values.details && { edges, consumers: leads, skipped }),
 }));

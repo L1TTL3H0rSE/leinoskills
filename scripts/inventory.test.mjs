@@ -168,6 +168,38 @@ test('checks sibling history and referenced snapshots without treating every lin
   assert.ok(updated.edges.some((e) => e.from === 'docs/plan.html' && e.to === 'docs/plan.md'));
 });
 
+test('previews a retirement batch separately from historical cross-links and preserves the checkout', (t) => {
+  const { put, git, commit, graph } = fixture(t);
+  put('README.md', '[Reference](docs/plans/api.md#rules) [Plans](docs/plans/) [Docs](docs/)');
+  put('docs/plans/api.md', '[Steps](task.md) [Report](../run.html)');
+  put('docs/plans/task.md', '[API](api.md)');
+  put('docs/run.html', '<a href="plans/api.md">Contract</a>');
+  put('site/index.html', '<a href="../docs/run.html">Download</a>');
+  put('docs/live.md', '[Guide](../README.md)');
+  put('tool.js', 'read("docs/plans/task.md");');
+  put('other/task.md');
+  put('job.js', 'load("task.md");');
+  const base = commit();
+  put('docs/plans/local.md');
+  put('docs/plans/api.md', 'local draft');
+  const before = git('status', '--porcelain=v1', '-z');
+  assert.equal(graph().retirement, undefined);
+  const result = graph('--rev', base, '--retire', 'docs\\plans', '--retire', 'docs/run.html',
+    '--retire', 'docs/plans/task.md', '--entry', 'docs/plans/task.md').retirement;
+  assert.deepEqual(result.files, ['docs/plans/api.md', 'docs/plans/task.md', 'docs/run.html']);
+  assert.deepEqual(result.entries, ['docs/plans/task.md']);
+  assert.equal(result.internalLinks, 4);
+  assert.deepEqual(result.incoming, [
+    { from: 'README.md', to: 'docs/plans/api.md', line: 1, fragment: 'rules' },
+    { from: 'site/index.html', to: 'docs/run.html', line: 1 },
+  ]);
+  assert.deepEqual(result.directoryLinks, [{ from: 'README.md', to: 'docs/plans', line: 1 }]);
+  assert.deepEqual(result.consumers.map((use) => use.kind), ['basename', 'literal']);
+  assert.throws(() => graph('--retire', 'missing'));
+  assert.throws(() => graph('--retire', 'tool.js'));
+  assert.equal(git('status', '--porcelain=v1', '-z'), before);
+});
+
 test('flags skipped docs and refuses invalid entry paths and revisions', (t) => {
   const { put, commit, graph } = fixture(t);
   put('README.md', '[Report](large.md)');
