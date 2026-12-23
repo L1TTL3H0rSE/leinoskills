@@ -8,8 +8,10 @@ the decisions needed. Read only relevant sections. Reuse shared evidence
 and checks across skills. Internal skill references are optional.
 
 Use vue-nuxt-workflow for Vue/Nuxt behavior and data, scss-workflow for
-styles, go-backend-workflow for Go services, and leinodesign for design
-decisions or visual review in the requested medium.
+styles and go-backend-workflow for Go services. Use leinodesign to make
+design or product copy decisions and check the result. Use leino-design-review
+for an independent assessment of existing work. Load only the assigned role.
+Follow the project's implementation workflow for an approved design.
 
 Use project-foundation for software setup, onboarding or boundary changes,
 project-memory for durable knowledge and agent-docs to create, audit or

@@ -9,20 +9,25 @@ Portable [Agent Skills](https://agentskills.io/specification) for development, d
 | [vue-nuxt-workflow](skills/vue-nuxt-workflow/SKILL.md) | Vue and Nuxt components, state, requests, effects and UI integration |
 | [scss-workflow](skills/scss-workflow/SKILL.md) | Tokens, selectors, states, responsive layout and Sass APIs |
 | [go-backend-workflow](skills/go-backend-workflow/SKILL.md) | Go services, handlers, SQL, lifetimes and contracts |
-| [leinodesign](skills/leinodesign/SKILL.md) | Editable designs, local prototypes, component systems, diagrams and visual review in the chosen medium |
+| [leinodesign](skills/leinodesign/SKILL.md) | Create or change a design, product copy, prototype, component system or diagram and verify the result |
+| [leino-design-review](skills/leino-design-review/SKILL.md) | Independently assess existing work, report evidence and define how to verify a fix |
 | [project-foundation](skills/project-foundation/SKILL.md) | Set up or explain the software project, change module boundaries and migrate consumers |
 | [project-memory](skills/project-memory/SKILL.md) | Durable decisions, open questions, terminology and known pitfalls |
 | [scenario-review](skills/scenario-review/SKILL.md) | Test a proposal against concrete situations and consequential assumptions |
 | [agent-docs](skills/agent-docs/SKILL.md) | Bootstrap missing agent instructions, audit existing rules or refactor how agents reach them |
 | [docs-cleanup](skills/docs-cleanup/SKILL.md) | Review old plans, reports and handoffs, preserve useful content and retire obsolete files |
 
-LeinoDesign includes an optional Figma adapter and [source notices](skills/leinodesign/THIRD_PARTY_NOTICES.md). Use the tools available for the requested artifact. The package supplies no editor access, hooks or servers.
+The [design](skills/leinodesign/THIRD_PARTY_NOTICES.md) and [review](skills/leino-design-review/THIRD_PARTY_NOTICES.md) skills stand alone. Load only the assigned role. The author has an optional Figma adapter. The package supplies no editor access, hooks or servers.
+
+When moving to 0.4.0, route creation and the experimental `leino-product-design` workflow to `leinodesign`. Route independent critique formerly covered by `leinodesign` to `leino-design-review`. Both work without Impeccable. Keep any requested external critique for the final review phase.
 
 ## Using skills together
 
 Select skills by the decisions the task requires. A reference to another skill by name is optional. Reuse an existing investigation, test run or decision across skills when it answers the same question.
 
-For example, when extracting a package, `project-foundation` defines the boundary and consumer checks. If the rationale needs recording, `project-memory` maintains the decision. If future agents need new instructions, `agent-docs` links to the maintained procedure. A change to one of these alone does not require the other two.
+For example, “Change how people compare offers” calls for `leinodesign`. “Can people compare offers in this prototype? Report problems only” calls for `leino-design-review`. Exact implementation of an approved design follows the project's implementation workflow. For an independent review use a fresh session with the task and constraints. Give it the artifact after it records expectations. Keep the author's reasoning, previous findings and assessor notes separate.
+
+When extracting a package, `project-foundation` defines the boundary and consumer checks. If the rationale needs recording, `project-memory` maintains the decision. If future agents need new instructions, `agent-docs` links to the maintained procedure. A change to one of these alone does not require the other two.
 
 For `agent-docs`, state the desired outcome in ordinary language or name a mode.
 
@@ -66,3 +71,5 @@ git diff --check
 ```
 
 The validator checks UTF-8/LF, local links, provider paths and a deliberately narrow YAML format with a plain name and JSON-quoted description. Tests cover context measurement, diagnostic matching, document dependencies, installer safety and plugin packaging. Update both plugin versions together for a release. Verify behavior separately on representative tasks.
+
+For design work, the [evaluation set](evals/design/README.md) provides isolated briefs, assessor checks and a comparison record. Keep the checks and past results out of the tested sessions.

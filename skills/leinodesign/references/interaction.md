@@ -6,9 +6,14 @@ For each changed action, identify the starting state, trigger, conditions and vi
 
 - Distinguish loading, unavailable, read-only and unselected. Give equal actions equal prominence when appropriate.
 - Use field labels for identity, hints for enduring constraints and errors for actionable corrections. Preserve agreed placeholders. Essential information should survive typing.
-- Derive required fields, formats, limits, validation timing, error clearing, focus and submit availability from the contract. Determine what the client and server each check. Preserve known behavior when another rule is unknown.
+- Derive fields, formats, limits, validation timing, error clearing, focus and submit availability from the contract. Check client and server responsibilities. For linked inputs, apply the suggested correction with the other values still in place.
 - Keep example IDs, names, statuses, totals and pages consistent across related views. Distinguish initial emptiness, no results, denied access, error and pending data.
-- Specify whether an action affects a row, a selection or a whole dataset. Adapt tables around the need to compare or read. A sample page cannot establish search scope or pagination semantics.
+- Establish whether an action affects a row, a selection or the whole dataset. Adapt tables to reading and comparison. When items move, verify the intended target on a quick repeat by pointer and keyboard.
+- Try interruption during an action. Release a pointer outside the control, scroll midway through a gesture or switch windows. Confirm the last intended state and a usable way to continue. Test delayed confirmation before offering a retry that could duplicate an effect.
+
+## Languages and formats
+
+Distinguish the language of the sample from supported locales. Use real translations where available. Exercise long labels and names, plural forms, accents in input and search, local dates, time zones, separators, units and bidirectional content where applicable. Keep identifiers intact. Test language changes with a choice or draft in progress. Include navigation, selection and fixed controls in the tight layout. If translations are unavailable, label length expansion on a copy as a layout probe.
 
 ## Accessible behavior
 

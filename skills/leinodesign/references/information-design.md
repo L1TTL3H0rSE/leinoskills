@@ -17,9 +17,11 @@ Start with the reader's question and verified facts. A sentence or table can be 
 
 ## Preserve meaning
 
-Show units, measure, period, source and filters. Distinguish zero, missing, pending and failed data. Separate forecasts from observations and encode uncertainty only when supplied. Bars need a common zero. Explain log, shortened or differing scales where other chart types require them. Avoid distorting lengths with perspective.
+For a derived value, trace one example from source to display. Check the denominator, time window and membership after filtering. Distinguish missing properties of known records from records known to be absent. Indicate the limit of what can be concluded when it affects the decision.
 
-Use distinct category cues, ordered magnitude scales and diverging scales around meaningful centers. Keep series colors stable, reinforced by labels, patterns or shape. Label directly when readable or use a nearby legend. Offer exact values, a short interpretation and a table where useful. Test applicable extremes including long labels, negatives, one series, gaps and narrow widths.
+Make the quantity, units and relevant scope recoverable where the comparison happens. Show provenance or time when it affects interpretation. Distinguish zero, missing, pending and failed data. Retain known contributions when part of an aggregate is unavailable and identify the coverage. Separate forecasts from observations and encode uncertainty only when supplied. Bars need a common zero. Explain log, shortened or differing scales where other chart types require them. Avoid distorting lengths with perspective.
+
+Use distinct category cues, ordered magnitude scales and diverging scales around meaningful centers. Keep series colors stable, reinforced by labels, patterns or shape. Label directly when readable or use a nearby legend. Provide access to exact values where precision matters. Test extremes including adjacent values closer than a pixel, long labels, negatives, one series, gaps and narrow widths as applicable.
 
 For interactive views, exercise selection, filters, focus and return. Support keyboard and touch access to detail and alternatives to brushing, zoom gestures and dragging. Live data should preserve focus and allow pausing when reading would be disrupted.
 

@@ -2,6 +2,10 @@
 
 Name the uncertainty and the observation that would resolve it. A vague aesthetic goal might mean noticing the action earlier, distinguishing offers or recognizing a brand. Use accepted choices directly.
 
+Before committing to a structure, compare different ways to do the work. For a queue, consider what happens to the active item and surrounding items as the person moves between them. For monitoring, decide what must stay in view when the data changes. For settings, distinguish trying, applying and undoing. Identify the main operation when several compete for space.
+
+Walk the same easy and difficult example through the alternatives at the intended size. What can be seen at once? What must be remembered, compared across views or recovered after a transition? A short description or sketch is enough to select an approach. Build the chosen one unless the user needs multiple working versions.
+
 | Question | Useful trial |
 | --- | --- |
 | Hierarchy or visual language | Full-size alternatives in the same context |

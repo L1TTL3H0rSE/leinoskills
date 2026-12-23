@@ -147,6 +147,63 @@ brand, fonts, colours and assets are not included. Their individual LICENSE.txt
 files contain the Apache License 2.0 below. No separate NOTICE file is present
 for these selected skills in the reviewed revision.
 
+## Product design and review sources
+
+The following sources informed the decision criteria, iteration and visual checks adapted on 2026-12-23. The adaptations use independent role instructions, task-specific evidence and conditional comparisons. This package includes no hosted tools, templates or product assets.
+
+## [jiji262 — claude-design-skill](https://github.com/jiji262/claude-design-skill/blob/36a7ad8e74a36aa12e1deba2c2548e425aff6caf/SKILL.md)
+
+MIT License
+
+Copyright (c) 2026 jiji262
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## [BadTechBandit — Claude Design for CLI/API Agents, Nous Research](https://github.com/NousResearch/hermes-agent/blob/d9b6dbdd0f1e89e65aa6f0c4d3282a3799d1ddc1/skills/creative/claude-design/SKILL.md)
+
+MIT License
+
+Copyright (c) 2025 Nous Research
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Apache-2.0 sources
+
+- [Anthropic — frontend-design](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md)
+- [Impeccable](https://github.com/pbakaus/impeccable) 4.13.8, Renaissance Geek Inc. Selected ideas about the viewing context, presentation, interruption, localization and critique were rewritten as task-specific checks. No plugin runtime, hooks, modes or assets are bundled.
+
 ```text
 Apache License
                            Version 2.0, January 2004
