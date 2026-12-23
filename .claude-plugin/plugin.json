@@ -1,6 +1,6 @@
 {
   "name": "leinoskills",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Skills for Vue/Nuxt, SCSS, Go, design, project structure, decisions, scenario review, agent instructions and documentation cleanup.",
   "author": {
     "name": "leinoskills contributors"

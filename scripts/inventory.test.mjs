@@ -200,6 +200,28 @@ test('previews a retirement batch separately from historical cross-links and pre
   assert.equal(git('status', '--porcelain=v1', '-z'), before);
 });
 
+test('resolves HTML bases and surfaces code comments and remaining assets in a retirement preview', (t) => {
+  const { put, graph, commit } = fixture(t);
+  put('README.md', '[Files](docs/old/)');
+  put('docs/old/guide.md', 'Text');
+  put('docs/old/screen.jpg', 'binary\0');
+  put('docs/other/page.html', '<!-- <base href="/"> --><base href="../">\n<a href="old/guide.md#note">Note</a>');
+  put('docs/other/external.html', '<base href="https://example.org/"><a href="missing.md">Report</a>');
+  put('ui.vue', '// Keep space for focus (see guide.md).');
+  commit();
+  const { missing, retirement } = graph('--retire', 'docs/old');
+  assert.deepEqual(missing, []);
+  assert.deepEqual(retirement.files, ['docs/old/guide.md']);
+  assert.deepEqual(retirement.otherFiles, ['docs/old/screen.jpg']);
+  assert.deepEqual(retirement.directoryLinks, []);
+  assert.deepEqual(retirement.incoming, [
+    { from: 'docs/other/page.html', line: 2, to: 'docs/old/guide.md', fragment: 'note' },
+  ]);
+  assert.deepEqual(retirement.consumers, [
+    { from: 'ui.vue', line: 1, kind: 'basename', name: 'guide.md', candidates: ['docs/old/guide.md'] },
+  ]);
+});
+
 test('flags skipped docs and refuses invalid entry paths and revisions', (t) => {
   const { put, commit, graph } = fixture(t);
   put('README.md', '[Report](large.md)');

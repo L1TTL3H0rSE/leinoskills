@@ -177,12 +177,20 @@ const leads = uses.filter((use) => {
 // Evaluate the proposed set together. A cluster of retired reports can link heavily to itself.
 function retirement(paths) {
   const selected = new Set();
+  const otherFiles = new Set();
   for (const raw of paths) {
     const name = path.normalize(raw.replaceAll('\\', '/')).replace(/\/$/, '');
-    const matches = [...files].filter((file) => isDocument(file) &&
-      (file === name || file.startsWith(name + '/')));
-    if (!matches.length) throw new Error('No matching documents: ' + raw);
-    for (const file of matches) selected.add(file);
+    let matched = false;
+    for (const file of files) {
+      if (file !== name && !file.startsWith(name + '/')) continue;
+      if (isDocument(file)) {
+        selected.add(file);
+        matched = true;
+      } else {
+        otherFiles.add(file);
+      }
+    }
+    if (!matched) throw new Error('No matching documents: ' + raw);
   }
   // An ordinary HTML page can also link to a report outside its own directory.
   const targets = edges.filter(({ from, to }) => !/\.html?$/i.test(from) && selected.has(to));
@@ -196,6 +204,7 @@ function retirement(paths) {
   }
   return {
     files: [...selected],
+    otherFiles: [...otherFiles],
     entries: entries.filter((file) => selected.has(file)),
     internalLinks: targets.length - incoming.length,
     incoming,

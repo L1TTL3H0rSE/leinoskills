@@ -15,7 +15,7 @@ Portable [Agent Skills](https://agentskills.io/specification) for development, d
 | [project-memory](skills/project-memory/SKILL.md) | Durable decisions, open questions, terminology and known pitfalls |
 | [scenario-review](skills/scenario-review/SKILL.md) | Test a proposal against concrete situations and consequential assumptions |
 | [agent-docs](skills/agent-docs/SKILL.md) | Bootstrap missing agent instructions, audit existing rules or refactor how agents reach them |
-| [docs-cleanup](skills/docs-cleanup/SKILL.md) | Review old plans, reports and handoffs, preserve useful content and retire obsolete files |
+| [docs-cleanup](skills/docs-cleanup/SKILL.md) | Find conflicting or repeated guidance, reduce required reading and retire obsolete documents |
 
 The [design](skills/leinodesign/THIRD_PARTY_NOTICES.md) and [review](skills/leino-design-review/THIRD_PARTY_NOTICES.md) skills stand alone. Load only the assigned role. The author has an optional Figma adapter. The package supplies no editor access, hooks or servers.
 

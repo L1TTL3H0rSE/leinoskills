@@ -1,6 +1,6 @@
 ---
 name: docs-cleanup
-description: "Triage and retire stale repository documentation, old plans, reports and handoffs. Use to decide what to keep, merge, archive or remove, or to prevent recurring Markdown clutter. Skip routine writing and agent instruction audits."
+description: "Review repository docs for duplicate guidance, stale claims and unnecessary reading. Consolidate active guides and retire obsolete plans, reports and handoffs. Skip routine writing and audits of agent instructions."
 ---
 
 # Repository documentation cleanup
@@ -12,6 +12,8 @@ Start with the user's goal and scope. Advice, inventory and “what could we del
 For each document ask **what would someone decide or do incorrectly without it today?** Check the answer against the current implementation, tests, open work and retention rules. Age, length, a completed checkbox or a low link count only help prioritize review.
 
 Use the [inventory and link graph](references/git.md) to group documents by purpose and owner. For a full review, read each in-scope document. For a large set, work in batches and account for gaps. Verify every proposed removal, including appendices and companion files that may differ from the main record.
+
+For general cleanup and reviews of active documentation, [compare decisions across documents](references/content.md). Include well-linked guides. Check for the same advice in different words, obsolete claims inside useful sections and unnecessary reading on real task paths. A request limited to counts, links or specific retirements can skip the wider comparison.
 
 | Situation | Action |
 | --- | --- |
@@ -33,7 +35,7 @@ Check links **into the batch** from surviving files. Links among retired files d
 
 Confirm [recovery and local changes](references/git.md#before-removing-a-file) before removal. Preserve unrelated edits, staged and untracked material. For non-Git documents verify an accessible copy or leave them for an explicit decision.
 
-Update live navigation, verify transferred facts and run affected link, registry or build checks. Inspect the diff. In chat, group results by action, destination and recovery point. Distinguish files read from files counted.
+For edits, update live navigation, verify transferred facts and run affected link, registry or build checks. Inspect the diff. In chat, group results by action, destination and recovery point. Give locations and evidence for consequential claims. Distinguish files read in full, sections sampled and files only counted. Name remaining gaps.
 
 At task close, update the existing guide or active handoff. Keep routine progress in the task. Give temporary files a clear end condition. If a rule or generator keeps producing obsolete records, fix it within scope or identify its owner.
 

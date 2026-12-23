@@ -18,7 +18,7 @@ Run `node <skill-dir>/scripts/graph.mjs [repository] [--rev COMMIT] [--entry PAT
 
 Repeat `--retire PATH` for repository-relative files or directories, for example `node <skill-dir>/scripts/graph.mjs . --retire docs/plans --retire docs/review.html --details`. This reads the selected commit without changing files.
 
-Check `retirement.files` against your intended set. A directory can include companion artifacts. Inspect surviving links in `incoming`, links to directories that would disappear in `directoryLinks`, selected roots in `entries` and direct or ambiguous code references in `consumers`. `internalLinks` counts references within the set. Check the full `--details` output for unresolved paths, globs and skipped files. Repeat source and link checks in the working tree after editing.
+Compare `retirement.files` with the intended set. `otherFiles` lists tracked neighbors in requested directories, including images and scripts outside the simulated removal. Check their consumers separately before proposing a whole directory. Inspect surviving links in `incoming`, links to directories that would disappear in `directoryLinks`, selected roots in `entries` and direct or ambiguous code references in `consumers`. `internalLinks` counts references within the set. Check the full `--details` output for unresolved paths, globs and skipped files. Repeat source and link checks in the working tree after editing.
 
 ## Before removing a file
 

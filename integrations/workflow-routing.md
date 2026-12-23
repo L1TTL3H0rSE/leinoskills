@@ -15,8 +15,8 @@ Follow the project's implementation workflow for an approved design.
 
 Use project-foundation for software setup, onboarding or boundary changes,
 project-memory for durable knowledge and agent-docs to create, audit or
-refactor agent instructions. Use docs-cleanup to review or retire outdated
-repository documents.
+refactor agent instructions. Use docs-cleanup to consolidate repository
+guidance, check stale claims or retire obsolete documents.
 
 Use scenario-review only for an explicit request to review a proposal or
 when an unresolved scenario could change a consequential decision. Reuse

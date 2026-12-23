@@ -17,8 +17,18 @@ function local(from, href) {
   return { to: to.replace(/\/$/, ''), fragment };
 }
 
+const root = 'https://repository.invalid';
+function htmlBase(from, text) {
+  if (!/\.html?$/i.test(from)) return;
+  const href = /<base\b[^>]*?\shref\s*=\s*["']([^"']*)["']/i.exec(text.replace(/<!--[\s\S]*?-->/g, ''))?.[1];
+  if (!href) return;
+  const page = new URL(from.split('/').map(encodeURIComponent).join('/'), root);
+  if (URL.canParse(href, page)) return new URL(href, page);
+}
+
 // A static subset of Markdown. Keep source locations and ignore fenced examples.
 export function links(from, text) {
+  const base = htmlBase(from, text);
   const definitions = new Map();
   const refs = [];
   const found = [];
@@ -26,6 +36,11 @@ export function links(from, text) {
   let fence;
   let line = 0;
   function add(href, at = line, kind) {
+    if (base && URL.canParse(href, base)) {
+      const url = new URL(href, base);
+      if (url.origin !== root) return;
+      href = url.pathname + url.hash;
+    }
     const target = local(from, href);
     if (target) found.push({ from, line: at, ...target, kind });
   }
@@ -76,7 +91,7 @@ export function consumers(from, text, byName) {
       result.push({ from, line, kind: 'pattern' });
     }
     // Include unquoted paths in shell scripts, CI and build manifests.
-    const tokens = /(['"\x60])([^'"\x60\n]+)\1|(?:^|[\s=:])([\w./-]+\.(?:mdx?|markdown))(?=$|[\s;,])/giu;
+    const tokens = /(['"\x60])([^'"\x60\n]+)\1|(?:^|[\s=:(])([\w./-]+\.(?:mdx?|markdown))(?=$|[\s;,)\]]|\.(?:\s|$))/giu;
     const seen = new Set();
     for (const m of raw.matchAll(tokens)) {
       const value = (m[2] ?? m[3]).replaceAll('\\', '/').split(/[?#]/)[0];
