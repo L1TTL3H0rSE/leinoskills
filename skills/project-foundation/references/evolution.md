@@ -32,8 +32,4 @@ For library APIs, check external consumers; for persisted data, read/write compa
 
 Do not bundle dependency updates, formatting, or neighboring architecture changes. Do not change user behavior under the guise of code organization.
 
-## Verification and record
-
-Run permitted checks for affected behavior and consumers. Required project checks cannot be replaced by a narrow test. If authorization or environment prevents a check, report it without declaring acceptance complete. Do not repeat successful checks without changes or another reason.
-
-Update existing instructions when commands, boundaries, or public contracts change. Record consequential rationale in its established location; an ordinary file move needs no new ADR. Distinguish completed changes, verified results, and future proposals.
+Update affected commands, boundaries and public contracts in their maintained locations. Preserve the migration order and any remaining compatibility obligations. An ordinary file move needs no new ADR.

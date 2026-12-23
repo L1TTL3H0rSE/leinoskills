@@ -1,7 +1,7 @@
 {
   "name": "leinoskills",
-  "version": "0.2.0",
-  "description": "Engineering workflows for Vue/Nuxt, SCSS, Go, project structure, project memory, and scenario review. Includes an optional Codex desktop Pro advisor.",
+  "version": "0.3.0",
+  "description": "Skills for Vue/Nuxt, SCSS, Go, design, project structure, decisions, scenario review, agent instructions and documentation cleanup.",
   "author": {
     "name": "leinoskills contributors"
   },

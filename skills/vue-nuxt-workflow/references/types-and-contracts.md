@@ -17,6 +17,12 @@ If generated contracts are canonical, change their owner/schema/generator rather
 
 DTOs, domain models, and editable drafts may have different fields and invariants. Map at the established boundary. Do not impose one universal Zod schema on every layer or add adapters where a correct conversion already exists.
 
+## Public entrypoints
+
+Trace what a real consumer imports. Check root and subpath exports, automatic registration, barrels and published declarations. A helper can become public accidentally through a wildcard or naming convention. Compare the intended surface with both added and removed exports. For distribution changes test the same fresh artifact for runtime and types, without workspace aliases hiding missing files.
+
+For window messages, verify the expected source window and origin as well as payload shape and direction. Replace subscriptions when a document changes. Ignore messages from obsolete targets. Reuse the project's channel abstraction.
+
 ## Domain literals
 
 Statuses, event kinds, and shared codes need one canonical source. Find it before declaring a new array, union, enum, or schema. For a handwritten domain-local source:

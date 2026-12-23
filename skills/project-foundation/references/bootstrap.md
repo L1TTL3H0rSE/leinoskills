@@ -33,7 +33,7 @@ Provide what applies:
 - Reproducible dependencies and required tool versions; a developer's machine must not be the only environment specification.
 - Clear run/build/check commands without duplicate implementations. Keep secrets outside source and document required configuration.
 - Checks of useful behavior and critical boundaries, without arbitrary coverage thresholds or ceremonial infrastructure.
-- A short README covering purpose, prerequisites, the main scenario, and commands. Add agent instructions only when needed; route to sources instead of copying documentation.
+- A short README covering purpose, prerequisites, the main scenario and commands.
 
 CI, package publication, deployment, and external service settings are separate actions within authorized scope. A local working foundation does not automatically require them.
 

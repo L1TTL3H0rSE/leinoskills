@@ -28,7 +28,7 @@ Use the project's mechanism and choose by meaning:
 | Independent loads | Bounded concurrency | Resource-based limit and handling for each failure |
 | Readers of one lookup dataset | Share the in-flight request | Matching key/scope and a cancellation owner |
 
-Latest-wins is not a universal save policy. Canceling client waiting does not prove server rollback. Retrying after timeout needs idempotency or result reconciliation. These policies do not require RxJS.
+Latest-wins is not a universal save policy. Canceling client waiting does not prove server rollback. Retrying after timeout needs idempotency or result reconciliation. Where the API supports exact replay, retain the original command key and submitted payload across an unknown outcome. Changed intent is a new command.
 
 ## Independent requests and errors
 
@@ -76,11 +76,11 @@ Client-side filtering/pagination over the full dataset is valid only when the AP
 
 Propagate `AbortSignal` from controller to transport. An AbortController at the top does not prove the HTTP request is canceled. Cancellation can save work; operation identity/generation determines whether a result may change the UI.
 
-For a superseding read, snapshot the query, assign a generation, and cancel the previous request if no other consumer needs it. Before writing data, errors, or pending state, confirm the operation is current and the owner lives. Invalidate on close/reset too: closing may never launch another request. Expected cancellation is not a network error; handle other failures through the project mechanism.
+For a superseding read, snapshot the query, assign an operation identity and cancel the previous request if no other consumer needs it. Before writing data, errors, or pending state, confirm the operation is current and the owner lives. Invalidate on close/reset too: closing may never launch another request. Expected cancellation is not a network error; handle other failures through the project mechanism.
 
-Reuse guarantees supplied by the existing controller/query API. Do not duplicate the same guarantee independently. AbortController and a generation counter may solve different problems in one controller.
+Use the existing controller's guarantees. Revoke stale work as soon as the input changes, even when the next launch is debounced. Clear delayed launches separately. Register watcher cleanup before the first await when required by the API. Invalidate ownership before notifying abort listeners, which may run synchronously. A source may ignore cancellation or have no signal support. Guard notifications, navigation, focus and dialog dismissal too.
 
-An ignored abort must not let a late result overwrite newer state. Conversely, latest-result-wins without signal propagation protects state while network/server work continues.
+Distinguish canceling an attempt, clearing a session and permanently disposing the owner. Disposal prevents new launches. Independent reads such as a selected label and a page of results can require separate ownership so one failure leaves the other intact.
 
 For mutations, follow [editor lifetime rules](state-and-lifetime.md). Closing UI does not imply server rollback. Persisted data and new drafts have different update conditions; automatic retries need a supporting contract.
 
@@ -90,12 +90,12 @@ Where helpful, separate confirmed data from pending actions. Each operation has 
 
 Failure of A removes only A's change. Restoring an old whole snapshot can erase successful B, realtime updates, or a newer load. Define application and acknowledgement order for two operations on one entity. An overlay keyed only by entity ID does not prove independence. Respect a mechanism's one-operation-per-key limit or separately agree to extend it.
 
-Server acceptance and appearance in a read model are different acknowledgements. For eventual consistency, use the project's bounded reconciliation with failure and budget exhaustion. Do not add polling to synchronous reads. Optimism is optional when waiting for a response fits the scenario.
+Server acceptance and appearance in a read model are different acknowledgements. For eventual consistency, use the project's bounded reconciliation with failure and budget exhaustion. A confirmed write to a synchronously readable resource may need an immediate refresh. Avoid polling there. Optimism is optional when waiting for a response fits the scenario.
 
 ## Verification
 
 Use controlled deferred Promises, not timer sleeps: independent reads start before either finishes; identical keys share work; different keys stay distinct; rejection permits retry; stale responses/errors cannot change newer results; reset/unmount prevents late writes. For caches test account changes and invalidation; for cancellation inspect the signal at transport.
 
-Call counts do not prove speed. A completed table snapshot does not prove parallel start or race freedom. Add Network/trace observations when claiming measurable performance gains.
+Use a network trace or timing measurements for speed claims. Compare the same action, provider and data, separating cold and warm runs. A completed view alone cannot establish parallel start or freedom from races.
 
 References: [Vue watcher cleanup](https://vuejs.org/guide/essentials/watchers.html#side-effect-cleanup), [Nuxt useAsyncData](https://nuxt.com/docs/4.x/api/composables/use-async-data).

@@ -18,11 +18,18 @@ Read the relevant section when changing module boundaries, authentication, autho
 - A collection/control guard can use a known resource. For entity operations, load the entity and build authorization inputs from authoritative state before mutation.
 - Preserve distinctions among unauthenticated, denied, and unavailable authorization decisions in the transport mapping.
 
+## Authorization changes and command replay
+
+When access or resource state can change between admission and a consequential write, identify the point where permission must still hold. Check the project's atomic guard or transaction policy, including after waits and slow external calls. Try revocation between admission and mutation when relevant. Avoid prescribing a global lock order across projects.
+
+For retriable writes, trace a confirmed commit with a lost response. Verify how the contract binds command identity to actor, target and input, handles a changed payload under the same key and treats concurrent copies. A supported exact retry should avoid a second effect. Check current access before disclosing a stored result. Distinguish a replay from a new write using an old version. Use the owner's ordering of access checks, replay and preconditions.
+
 ## SQL and generated contracts
 
 - Reuse generated sqlc interfaces when configured. Verify actual generated nullable types; database engines and fully qualified type names affect overrides. PostgreSQL examples include `pg_catalog.int8`, `pg_catalog.int4`, and `pg_catalog.bool`; an alias such as `bigint` alone does not replace the corresponding qualified override. Check the installed sqlc version and regenerated Go types. PostgreSQL overrides do not apply to MySQL.
 - When reusing a table row type, align full SELECT/RETURNING field order with the schema. New migration fields may appear last; a different projection can generate unnecessary row types and mappers.
 - If an aggregate/expression has the wrong inferred type, fix SQL typing rather than asserting from any. For example, a PostgreSQL boolean aggregate may need `COALESCE(BOOL_OR(...), FALSE)::boolean`.
+- When one SQL parameter is reused in different type contexts, verify consistent inference in the target database and regenerated bindings. A passing generator alone can miss an ambiguous write.
 - Keep RPC/events, subjects, streams, and public clients tied to their owning schema/generator. Do not copy subject strings into consumers when a public owner contract exists.
 - Import canonical action/resource identifiers from their domain's public contract instead of recreating them locally.
 

@@ -1,85 +1,68 @@
 # leinoskills
 
-Reusable skills for software development and project knowledge. Each folder in `skills/` is a standalone [Agent Skills](https://agentskills.io/specification) package containing `SKILL.md` and any supporting references. Engineering skills do not depend on a particular agent runtime. The optional `chatgpt-pro-advisor` workflow requires Codex desktop's native ChatGPT chat tools and a configured Pro Chat.
+Portable [Agent Skills](https://agentskills.io/specification) for development, design and project knowledge. Each directory in `skills/` stands alone. Instructions are in English for sharing. Use the user's language for results.
 
-Instructions and documentation are maintained in English for sharing across teams. You can request work in Russian or another language; the instruction language does not prescribe the response language. Examples are illustrative: use the target repository's actual APIs, contracts, and rules.
+## Skills
 
-| Skill | Use for |
+| Skill | When to use it |
 | --- | --- |
-| [vue-nuxt-workflow](skills/vue-nuxt-workflow/SKILL.md) | Vue/Nuxt control flow, composables, UI integration, async behavior, and browser checks |
-| [scss-workflow](skills/scss-workflow/SKILL.md) | Design tokens, component states, selectors, Sass APIs, and responsive layouts |
-| [go-backend-workflow](skills/go-backend-workflow/SKILL.md) | Go handlers/services, context, errors, SQL/sqlc, contracts, and focused tests |
-| [project-foundation](skills/project-foundation/SKILL.md) | Project setup, module boundaries, reproducible workflows, and incremental refactoring |
-| [project-memory](skills/project-memory/SKILL.md) | Durable decisions, questions, and terminology in repository-owned documentation |
-| [scenario-review](skills/scenario-review/SKILL.md) | Review of proposals through concrete scenarios, assumptions, and relevant deviations |
-| [chatgpt-pro-advisor](skills/chatgpt-pro-advisor/SKILL.md) | A ChatGPT Pro second opinion with selected local context and independently checked findings |
+| [vue-nuxt-workflow](skills/vue-nuxt-workflow/SKILL.md) | Vue and Nuxt components, state, requests, effects and UI integration |
+| [scss-workflow](skills/scss-workflow/SKILL.md) | Tokens, selectors, states, responsive layout and Sass APIs |
+| [go-backend-workflow](skills/go-backend-workflow/SKILL.md) | Go services, handlers, SQL, lifetimes and contracts |
+| [leinodesign](skills/leinodesign/SKILL.md) | Editable designs, local prototypes, component systems, diagrams and visual review in the chosen medium |
+| [project-foundation](skills/project-foundation/SKILL.md) | Set up or explain the software project, change module boundaries and migrate consumers |
+| [project-memory](skills/project-memory/SKILL.md) | Durable decisions, open questions, terminology and known pitfalls |
+| [scenario-review](skills/scenario-review/SKILL.md) | Test a proposal against concrete situations and consequential assumptions |
+| [agent-docs](skills/agent-docs/SKILL.md) | Bootstrap missing agent instructions, audit existing rules or refactor how agents reach them |
+| [docs-cleanup](skills/docs-cleanup/SKILL.md) | Review old plans, reports and handoffs, preserve useful content and retire obsolete files |
 
-This repository contains its own skills, not copies of system skills or third-party plugins. References provide detail on demand; there are no basic/extended variants.
+LeinoDesign includes an optional Figma adapter and [source notices](skills/leinodesign/THIRD_PARTY_NOTICES.md). Use the tools available for the requested artifact. The package supplies no editor access, hooks or servers.
+
+## Using skills together
+
+Select skills by the decisions the task requires. A reference to another skill by name is optional. Reuse an existing investigation, test run or decision across skills when it answers the same question.
+
+For example, when extracting a package, `project-foundation` defines the boundary and consumer checks. If the rationale needs recording, `project-memory` maintains the decision. If future agents need new instructions, `agent-docs` links to the maintained procedure. A change to one of these alone does not require the other two.
+
+For `agent-docs`, state the desired outcome in ordinary language or name a mode.
+
+- **Bootstrap** — “Create agent instructions for this monorepo. Support Codex and Claude Code.”
+- **Audit** — “Find duplicate instructions and unnecessary checks for a docs edit. Report only.”
+- **Refactor** — “Consolidate the root and package rules. Preserve release checks and show what each task now reads.”
+
+For `docs-cleanup`, “Which old plans can go?” produces recommendations in chat. “Clean up completed plans under `docs/plans/` and fix their links” applies verified changes in that scope. The optional [inventory and link graph](skills/docs-cleanup/references/git.md) use Git and Node.js. For instruction audits, [compare file sizes with observed loading](skills/agent-docs/references/existing.md#verify-what-loads).
 
 ## Install
 
-### Plugin
+Choose one method per host. [Codex](integrations/codex.md) and [Claude Code](integrations/claude-code.md) cover plugin installation, updates and standalone commands. The plugin includes the full catalog. A plugin uses a host-managed cache. Editing a separate checkout will not refresh it.
 
-With a recent Codex CLI:
+In Claude Code sessions with one-step marketplace installation, use
 
-```sh
-codex plugin marketplace add https://github.com/L1TTL3H0rSE/leinoskills.git
-codex plugin add leinoskills@leinoskills
+```text
+/plugin install leinoskills --marketplace L1TTL3H0rSE/leinoskills
 ```
 
-With Claude Code:
-
-```sh
-claude plugin marketplace add L1TTL3H0rSE/leinoskills
-claude plugin install leinoskills@leinoskills
-```
-
-In a Claude Code session (2.1.275+), the equivalent one-step command is `/plugin install leinoskills --marketplace L1TTL3H0rSE/leinoskills`.
-
-Restart the agent after installation. Both packages include all seven skills, but **chatgpt-pro-advisor works only in Codex desktop** with its required ChatGPT tools. The plugin adds no hooks, servers, or dependencies. It is distributed through this repository's marketplace, not listed in a vendor's public directory.
-
-Choose either the plugin or standalone installation for a given host. If migrating, move old standalone copies outside the host's skill discovery directory to avoid duplicate instructions; preserve local customizations. See [Codex](integrations/codex.md) and [Claude Code](integrations/claude-code.md) for updates and verification.
+For another host, copy the complete skill directories you need into its discovery directory. Keep references and scripts with their skill. Restart the host after changes. Check the catalog, then try a relevant task and a near miss. [Personal routing](integrations/workflow-routing.md) is optional. Installation leaves personal instructions unchanged.
 
 ### Standalone skills
 
-Clone this repository or download and extract its source, then run these commands from its root:
+The Node.js 20+ installer links all skill directories into an explicit target using Windows junctions or Unix symlinks. It needs no npm dependencies, network access or settings changes. Keep this checkout in place.
 
-```sh
-node scripts/check.mjs
-node --test scripts/install.test.mjs scripts/plugin.test.mjs
-```
-
-Reading skills requires no Node.js. The installer and checks use Node.js 20+ and only its standard library; no npm dependencies are needed.
-
-Choose your agent's discovery directory:
-
-- [Codex](integrations/codex.md)
-- [Claude Code](integrations/claude-code.md)
-
-For another Agent Skills host, copy each complete skill folder into its discovery directory or use the installer with that directory. Keep references next to SKILL.md.
-
-The installer takes an explicit target and links `skills/<name>` using directory junctions on Windows or directory symlinks on macOS/Linux. It does not guess providers, change their settings, or make network requests. Keep the source checkout at its installed location.
-
-- `--dry-run` previews actions without writing.
-- Without `--replace`, any conflict stops installation before the first change.
-- `--replace` moves existing same-name folders/links intact into a neighboring `skills-leinoskills-backup-<timestamp>-<id>/`, outside the discovery directory. Other skills are preserved.
-- Repeating installation for already-linked sources reports `unchanged`.
-- If link creation fails, the installer restores the replaced folder when its destination is free. Earlier links remain; rerun after resolving the cause. Output retains the backup path.
-
-Run one installer per target at a time and do not edit old copies during replacement. To restore a copy, remove only its installed link and move the backed-up folder back. Do not delete source contents through a link.
-
-## Routing and updates
-
-[Suggested routing instructions](integrations/workflow-routing.md) separate user preferences, portable skills, and repository rules. Installation does not alter personal instructions. Skill discovery alone does not prove correct model selection or behavior.
-
-For standalone links, edit source in this checkout so installed skills read the same files. `git pull --ff-only` updates existing links; rerun installation for newly added skills. Plugin installations use host-managed cached copies; update them through the host's plugin commands. Start a fresh agent session after updating.
-
-Shared rules/examples live in `skills/`; host integration lives in `integrations/`. Each skill keeps local references inside its own package. The target repository owns mandatory approval processes and architecture. Special tool requirements are stated in each skill's description.
+- Preview with `--dry-run`. Conflicts stop installation before any change.
+- With `--replace`, same-name entries move intact to an adjacent `skills-leinoskills-backup-<timestamp>-<id>/` outside discovery. Preview the replacement first. Run one installer per target at a time.
+- On link failure the installer restores the displaced entry if its destination is free. Earlier links remain. Keep the reported backup path. To restore manually, remove only the installed link and move the backup back. Never delete source contents through a link.
+- Existing links follow source edits. Rerunning reports them unchanged and adds new skills. It leaves unrelated entries and retired links alone. Check old targets and preserve customizations when retiring links or switching to the plugin.
 
 ## Contribute and verify
 
-Keep public examples generic. Do not commit personal machine paths, private project names, private design links, credentials, conversation IDs, or internal task logs. Keep project-specific instructions and evidence in their owning repository or private workspace.
+Keep shared criteria in the skill, conditional detail in its own references and host procedures in `integrations/`. Use generic examples. Keep private project names, machine paths, credentials, design links, chat IDs and task logs outside this repository.
 
-Before committing, run both checks above and `git diff --check`. The validator checks UTF-8/LF, local Markdown links, names, descriptions, and explicit provider paths inside skills. Frontmatter deliberately supports a small valid YAML subset: plain `name` and JSON-quoted `description`, not arbitrary YAML.
+Run from the root with Node.js 20+ and Git.
 
-Filesystem tests cover installation, backup preservation, dry-run, repeat runs, and overlapping-directory protection. Plugin tests check that both manifests describe the same version and both marketplaces resolve to the shared skill package. Keep `plugin.json` and `.claude-plugin/plugin.json` versions in sync when publishing a release. These checks do not replace observing skill decisions on real tasks.
+```sh
+node scripts/check.mjs
+node --test scripts/context.test.mjs scripts/install.test.mjs scripts/inventory.test.mjs scripts/plugin.test.mjs
+git diff --check
+```
+
+The validator checks UTF-8/LF, local links, provider paths and a deliberately narrow YAML format with a plain name and JSON-quoted description. Tests cover context measurement, diagnostic matching, document dependencies, installer safety and plugin packaging. Update both plugin versions together for a release. Verify behavior separately on representative tasks.

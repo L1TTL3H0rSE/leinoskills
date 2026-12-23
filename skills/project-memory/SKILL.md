@@ -1,77 +1,29 @@
 ---
 name: project-memory
-description: "Maintain concise, repository-owned project knowledge: durable decisions, open questions, domain terms, and context for future work. Use when setting up project memory, recording a lasting decision, or retrieving non-obvious project context. Reuse the repository's existing knowledge layout."
+description: "Find, establish or maintain durable project knowledge such as decisions, open questions, terminology and hard-to-rediscover pitfalls. Use the repository's existing records."
 ---
 
-# Project Memory
+# Project memory
 
-Keep durable project context in the repository, where any agent or person can read it. Keep workflow guidance in this skill and project facts in project files.
+Follow the repository index and applicable instructions to the relevant decision, term or known issue. Read the part that can change the current answer. Check volatile claims against the owning source. A lookup alone needs no edits.
 
-## Start of work
+## What to keep
 
-1. Locate the project root and read the applicable project instructions, such as `AGENTS.md` or `CLAUDE.md`.
-2. Follow the existing index to relevant decisions, domain documentation, and open questions. An ADR directory or established project wiki in the repository can already serve this purpose.
-3. If the project uses `docs/ai/`, read only the relevant parts of `decisions.md`, `questions.md`, and `glossary.md`.
-4. If no memory layout exists, proceed with the task. Create a layout when the user asks for project memory; do not scaffold files for every coding task.
+Within the requested write scope, update the existing entry when the decision or evidence would change future work. A useful note explains a non-obvious constraint, its consequence and where to verify it. Distinguish an accepted decision, an observation at a revision, an inference and a proposal. A passing test and owner acceptance are separate facts.
 
-## Setting up memory
+Use the project's format and keep the fields that help a future reader.
 
-Reuse existing files before creating another source of truth. For a project without a knowledge layout, a small starting point is:
+- **Decision** — date, status, scope, agreed behavior, reason, source and affected paths. Link the successor when superseded.
+- **Pitfall** — symptom, cause, conditions to reproduce, fix and regression test. Mark the versions or environments affected.
+- **Question** — the unknown and what depends on it. Close with the answer, date and source.
+- **Term** — the project's meaning and the easily confused alternative.
 
-- A short link from the existing project index to the knowledge files.
-- `docs/ai/decisions.md` for lasting decisions and their reasons.
-- `docs/ai/questions.md` for unresolved and resolved questions.
-- `docs/ai/glossary.md` for domain terms that are easy to misinterpret.
+Keep transient status, logs and run output in the task record. Link the smallest useful evidence. Omit secrets and obvious restatements of code. An implementation gap can coexist with an active decision. Give it a status instead of rewriting history.
 
-Create only the files the project needs. If the project has no index, use its README or an agent instruction file appropriate to the existing conventions. Do not overwrite instructions or create multiple provider-specific copies of the same facts.
+## Where it lives
 
-For a monorepo, keep shared decisions at the root. Add package-local context where it differs; link it from the root instead of copying the whole structure into every package.
+Maintain a decision in one place at the scope it governs. Link to it from the index. Update generator inputs and regenerate derived views where applicable. Verify inbound links after a rename or consolidation.
 
-## What to record
+If a decision affects agent behavior, keep its rationale here. For a requested change to agent instructions, `agent-docs` can link directly to the decision.
 
-Within the authorized repository task, update the existing knowledge files when new information is durable and useful for future work:
-
-- Architecture decisions, domain rules, contracts, and non-obvious tradeoffs.
-- Environment assumptions or integration constraints that affected a real decision.
-- Questions that block or shape implementation, and the answers that resolve them.
-
-Preserve the distinction between an explicit user decision, an observed fact, and an inference. Include the relevant date and source file or commit when a fact may change. Recheck volatile facts before treating an old note as current.
-
-Do not record temporary debugging logs, routine command output, secrets, or facts already obvious from maintained code. Summarize large specifications and link to their source.
-
-This skill concerns repository-owned knowledge. It does not authorize editing a provider's private memory, global configuration, permissions, or files outside the task. Follow the host's rules for those resources.
-
-## Compact formats
-
-Adapt these examples to the project's established format.
-
-Decision:
-
-```md
-## YYYY-MM-DD: Short decision title
-Status: active
-Context: What made the decision necessary.
-Decision: The agreed behavior.
-Reason: The tradeoff behind it.
-Source: User decision or observed evidence.
-Files: `path/`, `file.ext`
-```
-
-Question and resolution:
-
-```md
-- [ ] Question? Context: why the answer matters.
-- [x] YYYY-MM-DD: Question? Answer: agreed answer and its source.
-```
-
-Glossary:
-
-```md
-- Term: concise project-specific meaning.
-```
-
-Keep the index short. Put detail near the code or in the relevant knowledge document. Revise or supersede an existing decision instead of appending contradictory versions without explanation.
-
-## Before finishing
-
-Check whether the task produced durable context that belongs in the authorized write scope. Update the relevant existing entry and mention the change briefly. If the evidence is uncertain, keep it as a question or qualified observation rather than inventing a decision.
+When explicitly setting up memory without an existing layout, a README link and the needed subset of `docs/ai/decisions.md`, `questions.md` and `glossary.md` can suffice. Avoid empty scaffolding, provider-specific copies and changes to private agent memory or global settings as part of this workflow.

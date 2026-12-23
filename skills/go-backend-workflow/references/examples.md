@@ -4,7 +4,7 @@ Illustrative fragments, not complete modules. Packages such as httpx, errorsx, q
 
 ## Handler and authentication
 
-Assume an internal Gin service receives identity from a trusted gateway. Router middleware authenticates protected routes before registration, and privileged actions have owner-side authorization. The handler parses the path, passes request context, and maps typed errors:
+Assume an internal Gin service receives identity from a trusted gateway. Protected routes are registered with authentication middleware. The resource owner authorizes privileged actions. The handler parses the path, passes request context, and maps typed errors:
 
 ```go
 func (h *Handler) GetExampleByID(c *gin.Context) {
@@ -38,7 +38,7 @@ type listQuery struct {
 
 The illustrative `httpx.ParseQuery[listQuery](c)` call must be followed by error handling. Here Size == 0 means unspecified; the existing use case supplies its default. The omitempty tag does not assign a default.
 
-Test registered protected routes through the real router without trusted identity and expect 401. A bare handler test with injected identity does not prove middleware registration. Public health/docs/ingress routes follow explicit service contracts.
+In this example, a request without trusted identity through the registered route must return 401. A bare handler test with injected identity does not prove middleware registration. Public health/docs/ingress routes follow explicit service contracts.
 
 ## Service, sqlc, and errors
 

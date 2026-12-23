@@ -1,6 +1,6 @@
 {
   "name": "leinoskills",
-  "description": "Portable engineering skills for coding agents.",
+  "description": "Reusable engineering and design skills for coding agents.",
   "owner": {
     "name": "leinoskills contributors"
   },
@@ -8,7 +8,7 @@
     {
       "name": "leinoskills",
       "source": "./",
-      "description": "Engineering workflows with an optional Codex desktop Pro advisor."
+      "description": "Skills for Vue/Nuxt, SCSS, Go, design, project structure, decisions, scenario review, agent instructions and documentation cleanup."
     }
   ]
 }

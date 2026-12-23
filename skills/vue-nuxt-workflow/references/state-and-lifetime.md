@@ -16,6 +16,14 @@ A controller is useful within one subtree; registry storage is a separate choice
 
 Prop count or tree depth is not a refactoring threshold. Explicit props are simpler when the component uses them. A broad `view/actions` object can merely disguise forwarding an entire page through every section.
 
+Use the repository's supported connection. If a library requires explicit composition, pass the narrow controller or values through its public API. A project may intentionally exclude injection or exposed instance methods.
+
+## Models and slots
+
+Distinguish a two-way value from a command. Use the supported model API for values and typed events for actions. For controlled input, test a parent that rejects the update. Preserve defaults, event order and count, accessible names, and where attributes and listeners land after a root change.
+
+A slot function can exist and render only a comment. Prefer native slot fallback for replacement. If visibility or focus depends on the result, decide whether data should own it. When actual content matters, inspect it once during render per relevant row. Try absent, populated and conditionally empty content, then switch without remounting.
+
 ## Remove forwarding without breaking boundaries
 
 In `Page -> ItemPanel -> ItemDetails -> ItemForm`, inspect each level's purpose. If intermediate components only rename and forward change/save/cancel, panel context can remove those links:
@@ -56,6 +64,10 @@ Scope the registry to an application, SSR request, or narrower owner. A mutable 
 The owner cleans up; readers do not each dispose shared state. Use `onScopeDispose` for Vue scope resources or explicit `dispose` for standalone controllers. A scope stops registered effects; wire network cancellation, timers, and external subscriptions explicitly. KeepAlive deactivation and `v-show` hiding are not destruction: decide what continues running.
 
 A shared factory needs recurring responsibilities demonstrated by consumers. The name `useXInstance` does not require a factory or Pinia registry.
+
+## Cached and restored views
+
+For a cached route, navigate away, change the route or account and return. A deactivated watcher can still write into someone else's URL, selection or storage. Scope effects to their real owner and pause only those whose work should stop. For persisted state, protect existing values from a default write before client restoration. A late restore must respect intervening edits and identity changes.
 
 ## Drafts and late saves
 

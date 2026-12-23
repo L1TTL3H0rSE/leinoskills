@@ -1,61 +1,39 @@
 ---
 name: vue-nuxt-workflow
-description: "Implement, fix, refactor, and review Vue/Nuxt components and related TypeScript: readable control flow, composables, state ownership, instance controllers, data loading, asynchronous behavior, and UI integration. Adapt to the current repository's APIs and conventions."
+description: "Implement, fix or review Vue/Nuxt behavior, component contracts, TypeScript, composables, state, requests and UI integration. Skip style-only edits."
 ---
 
-# Vue/Nuxt workflow
+# Vue and Nuxt
 
-Use these conventions with the current repository's libraries, auto-imports, and structure. Explicit task instructions take priority. Follow the project's approval process without adding a separate audit or planning process.
+Find the owner, nearest equivalent and direct callers. Trace events and data to observable behavior. For shared behavior or contract changes follow affected consumers through public entrypoints, including stories and examples. Use the project's imports, installed APIs, stores, modals and conventions. Respect agreed UX and raise unresolved choices that require approval.
 
-## Before editing
+## Ownership
 
-- Read applicable instructions such as `AGENTS.md` or `CLAUDE.md`, the target code, and its nearest equivalent. Check auto-import configuration and installed versions when relevant.
-- Find all consumers of the function or component. Trace events and data through to their UI effects, including instance creation and disposal. Fix shared causes where affected callers converge.
-- Reuse existing modals, stores, helpers, and composables through their supported APIs.
-- Propose unresolved UX when the user requests agreement. Proceed with approved work without asking again; resolve routine implementation choices from the code.
+Keep templates, styling, small view state and wiring in the component. Put independent behavior, subscriptions and transformations in TypeScript. Extract a composable for a distinct responsibility or lifetime, even with one caller. A wrapper whose sole purpose is passing an element ref rarely needs a component. Use shared storage only for shared state.
 
-## Put logic with its owner
+Tie resources to the lifetime that needs them. For example, meeting audio should survive a tile disappearing and stop when its owner ends. Review affected registrations, styles, return values and cleanup when moving behavior.
 
-- Keep templates, styles, minimal wiring, and small view-local state in `.vue`. Put independent behavior, subscriptions, and data transformations in `.ts`, following the project's boundaries.
-- Extract a composable for a distinct responsibility or lifetime; one consumer is enough. Use a shared store only for genuinely shared state.
-- A component should own meaningful UI or behavior. A wrapper containing only a `div` that passes a ref to a composable is usually unnecessary. Line count alone does not define a component.
-- Revisit boundaries after changing the solution. Moving a modal into a library store may leave a component, registration, positioning styles, or return values to remove.
-- Resources live as long as their owner. Meeting audio must not depend on a participant tile remaining in the layout. Preserve cleanup of tracks, listeners, and windows when their owner ends.
+Read the relevant section for the boundary being changed.
 
-## Read details only when relevant
+- [State and lifetime](references/state-and-lifetime.md) covers forwarding, slots, controllers, registries, cached views and draft conflicts. A late save must preserve newer input, including a reopened editor for the same entity.
+- [Data loading](references/data-loading.md) distinguishes repeated reads, sequential waits and per-row requests. Choose concurrency by action semantics. Guard late success, errors, cleanup and side effects even when cancellation is available.
+- [Types and contracts](references/types-and-contracts.md) covers schemas, shared values, public exports and external data. Validate at trust boundaries and preserve valid false, zero and empty values.
 
-A local edit needs the affected code and applicable rules below, not every reference. `validation-scenarios.md` is for evaluating this skill, not routine implementation.
+## Implementation preferences
 
-- **Prop/event forwarding and controllers:** read [state-and-lifetime.md](references/state-and-lifetime.md). Choose props/emits, slots, local context, or a registry by ownership and access needs, not prop count. A compound widget can use one controller without requiring Pinia or a global registry.
-- **Requests and repeated actions:** read [data-loading.md](references/data-loading.md). Distinguish sequential independent reads, duplicate reads, and per-row requests before choosing parallelism, deduplication, or batching. Select replacement, duplicate suppression, queuing, or bounded concurrency by the action's meaning.
-- **Editor lifetime:** old success, catch, and finally handlers must not change a replacement draft, error, or loading indicator. Transport cancellation and stale-write protection can serve different purposes; reuse existing guarantees.
-- **Typing while saving:** distinguish baseline, draft, and submitted snapshots. Acknowledging the submitted value does not save newer input. See state-and-lifetime for related state variants, server versions, and editor conflicts; independent flags need no union.
-- **External data, schemas, types, and domain values:** read [types-and-contracts.md](references/types-and-contracts.md). Validate at trust boundaries and reuse the canonical contract. Do not extract every literal into a shared constant.
+- Verify auto-imports in the actual runtime and tests. Retain required value and type imports.
+- Follow local composable order. Without a precedent group dependencies, state, computed values, functions, effects and return values in dependency order. Watch for immediate execution.
+- Brace every branch and loop. Prefer early return or continue. Use a switch for several exclusive cases of one expression. Keep simple map/filter calls. Prefer loops and push for nested assembly.
+- Use computed values for derivation and explicit `watch` sources for effects. Avoid introducing `watchEffect`. Preserve dependencies, timing, immediate behavior and cleanup on replacement. Observe the actual event or element instead of measuring an entire tree after each update.
+- Prefer async/await with explicit error handling. Moving an await can change user activation, ordering and lifetime. Detached work needs a reason and rejection handling. Avoid empty catches, `void` as a shortcut and duplicate reporting.
+- Express intent through names and structure. Preserve required documentation and unrelated comments. Skip extra explanatory comments unless requested or required.
 
-## Write readable code
+Use [examples](references/examples.md) for a specific pattern. [Validation scenarios](references/validation-scenarios.md) are for skill evaluation only.
 
-- Use verified auto-imports. Keep required library and type imports; Nuxt does not automatically import everything.
-- Follow nearby composables. Without a precedent, use dependencies/stores, state, computed values, functions, watchers/subscriptions/lifecycle hooks, then return values. Account for dependencies and immediate watchers.
-- Use braces for every `if`, `else`, `for`, `while`, and `do` body, including single-line returns, continues, throws, and calls.
-- Prefer early returns and continues to nesting the main path. Filter unsuitable items first inside loops.
-- Use `watch` with explicit sources and `computed` for derived values. Do not introduce `watchEffect`. Preserve dependencies, timing, and cleanup when replacing a watcher.
-- Prefer `async/await` and `try/catch` for fallible sequences. Do not prefix a Promise with `void` for brevity. Unawaited work needs a behavioral reason and rejection handling. Moving an await can affect browser user gestures, state changes, and unmounting; a stale completion must not open an obsolete modal.
-- Never leave an empty catch. Use the project's error handling without duplicating telemetry. Reset loading in finally only while the operation still owns that state.
-- Use loops and `push` for nested collection assembly instead of chains of `flatMap`, spread, and single-element/empty-array ternaries. Keep simple, readable `map` and `filter` calls.
-- Do not add explanatory comments unless requested; preserve required contract documentation. Express intent through names and structure, and leave unrelated comments alone.
+## Check the effect
 
-For concrete examples, read the relevant section of [examples.md](references/examples.md): blocks and early continue, nested collections, computed and explicit watch, await/error/loading, or component/composable cleanup. Adapt APIs and lifecycle assumptions to the target project.
+Check the affected interaction and required project gates. Trace a dismissal through the next render to catch accidental reopening. For browser-specific behavior verify API support and exercise the relevant engine, including WebKit for Safari. If styles also change, use the same interaction to check reachability and layout under `scss-workflow` when available.
 
-## UI and browsers
+For integration claims confirm the active provider and observe the request, result and relevant readback. Separate mocks from live behavior. Review the final diff for obsolete wiring and unintended changes. Add lasting regression coverage for material behavior. Keep incidental diagnostics outside the repository. State verification limits.
 
-- Check existing controls and their usage before building a button, popup, or modal. Do not automatically choose native `dialog` when the project already has a modal component.
-- Account for nearby controls, narrow and short windows, long text, scrolling, and fullscreen. Keep the primary action reachable.
-- Follow the latest request and the component's actual capabilities for dismissal. If closing is allowed, unchanged state must not immediately reopen the window.
-- Verify Safari defects in WebKit; Chromium alone is insufficient. Check current support for new browser APIs and CSS in target versions. State environment limits: mocked tracks and DOM checks do not prove real audio playback.
-
-## Before finishing
-
-- Review the complete task diff, including earlier work affected by the latest solution. Check obsolete entities, imports, styles, refs, and dependencies; passing tests do not replace this review.
-- Do not reformat unrelated code. Apply conventions to the change and affected areas.
-- Run appropriate existing checks within the task and project rules. A simple reorder or formatting edit needs no separate test file. Keep temporary scripts, fixtures, screenshots, and diagnostic logs out of the repository; add lasting regression coverage when justified.
-- Report the result, checks actually run, and material limits. Commit, amend, or push only within the explicitly requested scope.
+Commit, amend or push only when explicitly requested and only within the authorized scope.
