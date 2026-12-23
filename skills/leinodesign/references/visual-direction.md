@@ -6,6 +6,8 @@ Find a specific visual idea in the subject, materials or way people use the piec
 
 Read references for hierarchy, grouping, typography, images and transitions. Adapt the useful technique to this content. Preserve the project's own brand and behavior. A familiar navigation pattern can support an expressive composition. Choose density according to simultaneous comparison versus sequential reading. Add [motion](interaction.md#motion) only where it contributes. For a meaningful unresolved choice, [compare alternatives](exploration.md).
 
+When learning from another system, separate observed behavior, inferred purpose and the condition where it transfers. Inspect a relevant instance in use. Verify actual editability in the source when it matters. Test a shared choice in a second context that puts different pressure on it, such as scanning a list versus comparing a consequence.
+
 ## Build a coherent sample
 
 - Use scale, weight, position and contrast to guide attention. Give repeated items the same visual weight when they have equal status. Let proximity and shared alignment establish groups first.
@@ -15,6 +17,12 @@ Read references for hierarchy, grouping, typography, images and transitions. Ada
 - Align visible icon shapes and stroke weights with adjacent text. Keep actions recognizable.
 
 Use established styles and tokens. Where none exist, derive a small set from the finished sample. Words like "premium" and categories such as "finance" leave palette, type and composition open.
+
+## When regions compete
+
+Rank regions by frequency, cost of missing a change and whether they must remain visible together. Identify what can wait for selection. Give each simultaneous region its minimum usable width with real content. Keep the identifying value and current status together where people scan by row. Compare a compact label and value stack with aligned columns according to whether the task is reading one record or comparing peers. Decide which grows, wraps, collapses, moves to detail or replaces another as space runs out. Try the constrained state with all competing regions active. Preserve the active object and the comparison baseline across transitions.
+
+Derive row height from the tallest content including wrapping, controls, padding and in-flow dividers. Subtract persistent headers, toolbars and footers from usable height. Count complete rows at the working viewport and inspect the first exception and final action. Use that capacity to compare alternatives. Check hierarchy at a glance and reading at actual size.
 
 ## Assets and export
 

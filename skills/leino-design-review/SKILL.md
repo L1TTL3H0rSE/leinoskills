@@ -1,6 +1,6 @@
 ---
 name: leino-design-review
-description: "Independently assess an existing interface, prototype, design artifact or product copy against the user's task. Report observable problems, protected behavior and acceptance checks. Use for critique or a second opinion. Excludes creation and author self-checks."
+description: "Independently assess an existing interface, design system, prototype, design artifact or product copy against the user's task. Report observable problems, protected behavior and acceptance checks. Use for critique or a second opinion. Excludes creation and author self-checks."
 ---
 
 # Leino Design Review
@@ -29,7 +29,7 @@ Follow the [scenario](references/scenario.md) by visible cues. Try the main oper
 
 ## B3. Verify
 
-Reproduce material issues and run independent probes. Trace claims, totals and ordering to their source. Check semantics and geometry as needed. Use [visual checks](references/visual-review.md) for closer inspection. Verify values by measurement. View new visual outcomes. Record revisions to A separately. Compare the original only after assessing the candidate on its own.
+Reproduce material issues and run independent probes. Trace claims, totals and ordering to their source. Check semantics and geometry as needed. Use [visual checks](references/visual-review.md) for closer inspection. For an editable library or code handoff check the [system contract](references/system-review.md). Verify values by measurement. View new visual outcomes. Record revisions to A separately. Compare the original only after assessing the candidate on its own.
 
 ## B4. Challenge the conclusions
 

@@ -4,13 +4,17 @@ Use only for a Figma target. Verify current tool capabilities, font rules and AP
 
 ## Locate the change
 
-Inspect the actual page, node, properties, styles, variables, components and libraries. Keep file keys, working IDs and the expected change with the task evidence. Distinguish product, library and sample files. If a library cannot be imported, label any authorized local substitute.
+Inspect the actual page, node, properties, styles, variables, components and libraries. For a reference, use the relevant nodes and record which claims come from metadata, an actual binding, an observed edit or a rendered image. Reuse earlier observations only when their revision and context still apply. Keep file keys, working IDs and the expected change with the task evidence. Distinguish product, library and sample files. If a library cannot be imported, label any authorized local substitute.
 
 Preserve the migration source and continue the existing working copy. After clone or reparent, inspect the real parent and its children, absolute placement and local coordinates. Redirect internal transitions to working copies, preserve external destinations and check comments separately.
+
+Choose icons from the supported family at the intended size. Expose a swap on the parent when the person configuring it needs that operation. For image replacement verify the actual paint, crop and mask. Keep temporary assets identifiable in the handoff.
 
 Use auto layout for related regions. Choose fill, hug, minimums, wrapping and fixed dimensions by content. Check positioned overlays at resize, slot backgrounds and actual gaps. Space-between inside a hugging parent may leave no gap. Inspect inherited fill when rows collapse.
 
 Bind the intended variables and styles, scope new variables appropriately and add code syntax only for verified implementation names. Use a literal zero when no token represents zero. Check alias, resolved paint, mode and binding owner for each relevant size.
+
+For a library transfer use [token synchronization](token-sync.md). For linked implementation work use [component mapping](component-mapping.md). For screen assembly, use the actual layout rules at each frame width. A frame illustrating a breakpoint is a measuring aid. Build the editable composition with responsive constraints and verify intermediate widths.
 
 ## Component controls
 

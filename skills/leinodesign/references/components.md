@@ -10,6 +10,8 @@ Start with consumer operations. What can vary independently, what must stay link
 
 Neither a domain name nor one consumer precludes a component. Repeated appearance alone is weak evidence.
 
+When a code counterpart is in scope, [map the component contract](component-mapping.md) before deriving editor properties.
+
 ## Expose the operation
 
 Use the medium's ordinary controls for editable text, independent visibility, a compatible child choice, arbitrary content or mutually exclusive variants. Expose a stable nested operation only if consumers need it. A routine edit that requires breaking the link or navigating private internals signals a missing capability.

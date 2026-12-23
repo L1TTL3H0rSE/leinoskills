@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leinoskills",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Skills for Vue/Nuxt, SCSS, Go, design, project structure, decisions, scenario review, agent instructions and documentation cleanup.",
   "author": {
     "name": "leinoskills contributors"

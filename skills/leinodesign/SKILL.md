@@ -1,6 +1,6 @@
 ---
 name: leinodesign
-description: "Create or revise editable interfaces, prototypes, product copy, components, visual identities, charts and diagrams. Choose a design and check your own work. Excludes independent critique and exact implementation of an approved design."
+description: "Create or revise editable interfaces, prototypes, product copy, design systems, components, token mappings, visual identities, charts and diagrams. Choose a design and check your own work. Excludes independent critique and exact implementation of an approved design."
 ---
 
 # LeinoDesign
@@ -35,6 +35,8 @@ Keep reasoning, provenance and test controls outside the product. Use consistent
 | Behavior, input, accessibility or motion | [Interaction](references/interaction.md) |
 | What consumers can customize | [Components](references/components.md) |
 | Reusable product parts | [Product UI kit](references/service-ui-kit.md) |
+| Mapping an editor component to code | [Component mapping](references/component-mapping.md) |
+| Transferring accepted tokens or styles | [Token synchronization](references/token-sync.md) |
 | Adapting a screen, table or form | [Migration](references/service-migration.md) |
 | Continuing a multi-part design | [Design handoff](references/product-memory.md) |
 

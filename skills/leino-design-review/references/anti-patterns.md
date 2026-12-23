@@ -13,5 +13,7 @@ Use only after an independent first reading and applicable interaction checks. T
 | Generic styling overwhelms the subject | Which choice in the work reflects this particular audience, material or use? Does a familiar convention already serve them? |
 | A shorter view hides information | Check precision, qualifiers, risk, focus, access by keyboard and the next step after an error. Inspect any space left behind |
 | A tidy example masks a difficult state | Revisit the relevant boundary evidence. Which operation actually fails with real extremes? |
+| A preview repeats an effect or reassures the reader | Can the person distinguish selection, preview, commitment and publication? Is the comparison baseline still in view? Retain the consequence where it can change the decision |
+| A blanket warning says some data is missing | Can the reader locate the affected object, quantity and consequence? Does it distinguish an unknown value from a known absence? |
 
 Use the [information test](information-review.md) or [copy test](copy-review.md) for a disputed case. Suggest the smallest change that preserves the required operations. Record a useful repetition or warning explicitly when a tempting simplification would make the task harder.

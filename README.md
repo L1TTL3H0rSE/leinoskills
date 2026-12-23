@@ -19,7 +19,9 @@ Portable [Agent Skills](https://agentskills.io/specification) for development, d
 
 The [design](skills/leinodesign/THIRD_PARTY_NOTICES.md) and [review](skills/leino-design-review/THIRD_PARTY_NOTICES.md) skills stand alone. Load only the assigned role. The author has an optional Figma adapter. The package supplies no editor access, hooks or servers.
 
-When moving to 0.4.0, route creation and the experimental `leino-product-design` workflow to `leinodesign`. Route independent critique formerly covered by `leinodesign` to `leino-design-review`. Both work without Impeccable. Keep any requested external critique for the final review phase.
+When moving from a version before 0.4.0, route creation and the experimental `leino-product-design` workflow to `leinodesign`. Route independent critique formerly covered by `leinodesign` to `leino-design-review`. Both work without Impeccable. Keep any requested external critique for the final review phase.
+
+For a design system handoff, the author can [map components to code](skills/leinodesign/references/component-mapping.md) or [synchronize tokens](skills/leinodesign/references/token-sync.md). The reviewer can [check an editable system](skills/leino-design-review/references/system-review.md) once technical inspection is allowed.
 
 ## Using skills together
 
