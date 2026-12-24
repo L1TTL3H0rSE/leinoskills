@@ -10,3 +10,12 @@ Every plugin version bump requires a published GitHub Release.
 3. Verify that the remote tag points to the intended SHA and the release is
    published. Report its URL. If publication is blocked or deferred, explicitly
    report the release as pending.
+
+## Design verification
+
+Keep both roles independently installable. Edit `scripts/geometry.mjs` and
+`references/geometry.md` in `skills/leinodesign/`, then copy both unchanged
+into the matching paths in `skills/leino-design-review/`. Run the
+[repository checks](README.md#contribute-and-verify) with Chromium enabled.
+Preserve the editable author check before D1 and the reviewer's first
+independent measurements at B3.

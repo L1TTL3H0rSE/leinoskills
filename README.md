@@ -68,10 +68,12 @@ Run from the root with Node.js 20+ and Git.
 
 ```sh
 node scripts/check.mjs
-node --test scripts/context.test.mjs scripts/install.test.mjs scripts/inventory.test.mjs scripts/plugin.test.mjs
+node --test scripts/context.test.mjs scripts/install.test.mjs scripts/inventory.test.mjs scripts/plugin.test.mjs scripts/geometry.test.mjs
 git diff --check
 ```
 
 The validator checks UTF-8/LF, local links, provider paths and a deliberately narrow YAML format with a plain name and JSON-quoted description. Tests cover context measurement, diagnostic matching, document dependencies, installer safety and plugin packaging. Update both plugin versions together for a release. Verify behavior separately on representative tasks.
+
+For changes to the [geometry scanner](skills/leinodesign/references/geometry.md), set `PLAYWRIGHT_CORE` to the absolute path of an installed Playwright Core package with Chromium available. This enables the browser test. The standalone parity and comparison tests run without a browser.
 
 For design work, the [evaluation set](evals/design/README.md) provides isolated briefs, assessor checks and a comparison record. Keep the checks and past results out of the tested sessions.

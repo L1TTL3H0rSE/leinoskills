@@ -29,7 +29,7 @@ Follow the [scenario](references/scenario.md) by visible cues. Try the main oper
 
 ## B3. Verify
 
-Reproduce material issues and run independent probes. Trace claims, totals and ordering to their source. Check semantics and geometry as needed. Use [visual checks](references/visual-review.md) for closer inspection. For an editable library or code handoff check the [system contract](references/system-review.md). Verify values by measurement. View new visual outcomes. Record revisions to A separately. Compare the original only after assessing the candidate on its own.
+Reproduce material issues and run independent probes. Trace claims, totals and ordering to their source. Check semantics. For browser layouts run the [geometry scan](references/geometry.md) on the candidate with your own probes. Start without the author's reports or baseline. Use [visual checks](references/visual-review.md) for closer inspection. For an editable library or code handoff check the [system contract](references/system-review.md). Verify values by measurement. View new visual outcomes. Record revisions to A separately. Compare the original only after assessing the candidate on its own.
 
 ## B4. Challenge the conclusions
 

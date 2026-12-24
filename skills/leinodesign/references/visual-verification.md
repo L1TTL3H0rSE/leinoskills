@@ -14,6 +14,12 @@ In prototypes keep repeatable data changes outside the product. Allow another in
 
 Inspect the principal view at the requested sizes. Cover distinct visual outcomes, including the end of overflow and meaningful combinations of states. Reuse an observation for equivalent appearances. Check additional data permutations through behavior or measurement, opening another image when appearance or interpretation can change. Keep the input, size, action and observed result reproducible.
 
+## Close the author check
+
+For HTML, [scan geometry](geometry.md) on D0 and each candidate in the same representative states. Use strict rules for known layout contracts. Compare results and inspect new or changed signals in the actual render. Retain the original baseline. Recheck previously failing cases and include neighboring layouts affected by shared styles. A clean measurement still needs visual inspection.
+
+When an operator runs the browser, request the frames and measurements back before sign-off. If that pass reveals a defect, continue in the same author session on the candidate and verify the fix again. Freeze D1 only after the final render has been inspected and confirmed in-scope regressions are resolved. If a check cannot run, a decision is missing or repeated attempts stop making progress, hand off the candidate with the specific blocker and remaining evidence. Respect read-only requests and explicit checkpoints.
+
 ## Investigate a difference
 
 Choose the view that can expose the defect. Inspect the whole composition for hierarchy, the parent and neighbors for clipping, and actual-size details for type, vectors and fine strokes. Keep placement, content and background comparable. Open the image or rendered view.
